@@ -1,0 +1,49 @@
+{
+  "name": "@ai-starter/docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3302",
+    "build": "next build",
+    "start": "next start --port 3302",
+    "lint": "eslint .",
+    "format": "prettier --check . --ignore-path ../../.gitignore",
+    "typecheck": "tsc --noEmit",
+    "postinstall": "fumadocs-mdx",
+    "clean": "git clean -xdf .cache .next .source .turbo node_modules"
+  },
+  "dependencies": {
+    "@shikijs/rehype": "^3.14.0",
+    "@shikijs/transformers": "^3.14.0",
+    "@theguild/remark-mermaid": "^0.3.0",
+    "fumadocs-core": "^16.0.4",
+    "fumadocs-mdx": "^13.0.2",
+    "fumadocs-ui": "^16.0.4",
+    "lucide-react": "^0.546.0",
+    "mermaid": "^11.12.0",
+    "next": "catalog:",
+    "next-themes": "^0.4.6",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "remark": "^15.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-mdx": "^3.1.1",
+    "shiki": "^3.14.0"
+  },
+  "devDependencies": {
+    "@ai-starter/eslint-config": "workspace:*",
+    "@ai-starter/prettier-config": "workspace:*",
+    "@ai-starter/tsconfig": "workspace:*",
+    "@tailwindcss/postcss": "^4.1.14",
+    "@types/mdx": "^2.0.13",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "eslint": "catalog:",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^4.1.14",
+    "typescript": "catalog:"
+  },
+  "prettier": "@ai-starter/prettier-config"
+}

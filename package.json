@@ -4,27 +4,39 @@
   "type": "module",
   "workspaces": [
     "apps/*",
-    "packages/*"
+    "packages/*",
+    "tooling/*"
   ],
   "scripts": {
-    "dev": "turbo dev",
-    "build": "turbo build",
-    "check-types": "turbo check-types",
-    "dev:native": "turbo -F native dev",
+    "build": "dotenv -- turbo build",
+    "start": "dotenv -- turbo start",
+    "start:dev": "dotenv -e .env.local -- turbo start",
+    "build:local": "SKIP_ENV_VALIDATION=1 dotenv -e .env.local -- turbo build",
+    "dev": "dotenv -e .env.local -- turbo dev",
     "dev:web": "turbo -F web dev",
+    "lint": "turbo lint",
+    "format": "turbo run format --continue -- --cache --cache-location .cache/.prettiercache",
+    "format:fix": "turbo run format --continue -- --write --cache --cache-location .cache/.prettiercache",
+    "typecheck": "dotenv -- turbo typecheck",
     "db:push": "turbo -F @ai-starter/db db:push",
     "db:studio": "turbo -F @ai-starter/db db:studio",
     "db:generate": "turbo -F @ai-starter/db db:generate",
-    "db:migrate": "turbo -F @ai-starter/db db:migrate"
+    "db:migrate": "turbo -F @ai-starter/db db:migrate",
+    "clean": "git clean -xdf node_modules",
+    "clean:workspaces": "turbo run clean"
   },
   "dependencies": {
     "dotenv": "^17.2.2",
     "zod": "^4.1.11"
   },
   "devDependencies": {
-    "turbo": "^2.5.4",
-    "tsdown": "^0.15.5",
-    "@types/node": "^22.13.11"
+    "@ai-starter/prettier-config": "workspace:*",
+    "dotenv-cli": "^7.4.4",
+    "prettier": "catalog:",
+    "turbo": "catalog:",
+    "tsdown": "catalog:",
+    "@types/node": "catalog:"
   },
+  "prettier": "@ai-starter/prettier-config",
   "packageManager": "pnpm@10.15.1"
 }

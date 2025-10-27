@@ -1,37 +1,117 @@
 {
 	"$schema": "https://turbo.build/schema.json",
+	"globalDependencies": [".env", "**/.env.*local"],
 	"ui": "tui",
 	"tasks": {
+		"topo": {
+			"dependsOn": ["^topo"]
+		},
 		"build": {
+			"cache": false,
 			"dependsOn": ["^build"],
-			"inputs": ["$TURBO_DEFAULT$", ".env*"],
-			"outputs": ["dist/**"]
+			"outputs": [".next/**", "!.next/cache/**", "dist/**", "build/**"],
+			"env": [
+				"NODE_ENV",
+				"DATABASE_URL",
+				"BETTER_AUTH_SECRET",
+				"BETTER_AUTH_URL",
+				"CORS_ORIGIN",
+				"GOOGLE_GENERATIVE_AI_API_KEY",
+				"SKIP_ENV_VALIDATION"
+			],
+			"inputs": [
+				"$TURBO_DEFAULTS$",
+				".env.production.local",
+				".env.local",
+				".env.production",
+				".env"
+			]
 		},
-		"lint": {
-			"dependsOn": ["^lint"]
-		},
-		"check-types": {
-			"dependsOn": ["^check-types"]
+		"start": {
+			"cache": false,
+			"dependsOn": ["build"],
+			"env": [
+				"NODE_ENV",
+				"DATABASE_URL",
+				"BETTER_AUTH_SECRET",
+				"BETTER_AUTH_URL",
+				"CORS_ORIGIN",
+				"GOOGLE_GENERATIVE_AI_API_KEY",
+				"SKIP_ENV_VALIDATION"
+			],
+			"inputs": [
+				"$TURBO_DEFAULTS$",
+				".env.production.local",
+				".env.local",
+				".env.production",
+				".env"
+			]
 		},
 		"dev": {
 			"cache": false,
-			"persistent": true
+			"persistent": true,
+			"env": [
+				"NODE_ENV",
+				"DATABASE_URL",
+				"BETTER_AUTH_SECRET",
+				"BETTER_AUTH_URL",
+				"CORS_ORIGIN",
+				"GOOGLE_GENERATIVE_AI_API_KEY",
+				"SKIP_ENV_VALIDATION"
+			],
+			"inputs": [
+				"$TURBO_DEFAULTS$",
+				".env.development.local",
+				".env.local",
+				".env.development",
+				".env"
+			]
+		},
+		"lint": {
+			"dependsOn": ["^topo", "^build"],
+			"outputs": [".cache/.eslintcache"]
+		},
+		"format": {
+			"dependsOn": ["^topo"],
+			"outputs": [".cache/.prettiercache"],
+			"outputLogs": "new-only"
+		},
+		"typecheck": {
+			"dependsOn": ["^topo", "^build"],
+			"outputs": [".cache/tsbuildinfo.json"]
+		},
+		"clean": {
+			"cache": false
+		},
+		"//#clean": {
+			"cache": false
 		},
 		"db:push": {
 			"cache": false,
-			"persistent": true
+			"persistent": true,
+			"env": ["DATABASE_URL"]
 		},
 		"db:studio": {
 			"cache": false,
-			"persistent": true
+			"persistent": true,
+			"env": ["DATABASE_URL"]
 		},
 		"db:migrate": {
 			"cache": false,
-			"persistent": true
+			"persistent": true,
+			"env": ["DATABASE_URL"]
 		},
 		"db:generate": {
 			"cache": false,
-			"persistent": true
+			"persistent": true,
+			"env": ["DATABASE_URL"],
+			"inputs": [
+				"$TURBO_DEFAULTS$",
+				".env.production.local",
+				".env.local",
+				".env.production",
+				".env"
+			]
 		}
 	}
 }

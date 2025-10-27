@@ -1,0 +1,68 @@
+---
+title: Getting Started
+description: Learn how to get started with the AI Starter project
+---
+
+## Introduction
+
+This documentation site is built with Fumadocs, a powerful documentation framework for React and Next.js applications.
+
+## Installation
+
+To set up the AI Starter project, you'll need:
+
+1. **Node.js** (v22 or higher)
+2. **pnpm** (v10 or higher)
+3. **Next.js** (v16 or higher)
+
+## Project Structure
+
+The AI Starter project follows this structure:
+
+```
+ai-starter/
+├── apps/
+│   ├── web/             # Main web application
+│   └── docs/            # Documentation site
+├── packages/
+│   ├── api/             # tRPC API
+│   ├── auth/            # Authentication with better-auth
+│   └── db/              # Database with Prisma
+└── tooling/
+    ├── eslint/          # ESLint configuration
+    ├── prettier/        # Prettier configuration
+    └── typescript/      # TypeScript configuration
+```
+
+## Environment Variables
+
+The project uses t3-env for type-safe environment variables validation:
+
+```typescript
+// All environment variables are validated at build time
+import { env } from "./env";
+
+// Type-safe access to environment variables
+const databaseUrl = env.DATABASE_URL;
+```
+
+## Prisma Setup
+
+The project uses Prisma with the latest Rust-free client engine:
+
+```bash
+# Generate Prisma client
+pnpm db:generate
+
+# Push schema changes to database
+pnpm db:push
+
+# Open Prisma Studio
+pnpm db:studio
+```
+
+## Next Steps
+
+- Explore the project structure
+- Set up your environment variables
+- Run the development server with `pnpm dev`

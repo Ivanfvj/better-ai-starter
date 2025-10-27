@@ -12,11 +12,18 @@
   },
   "type": "module",
   "scripts": {
-    "build": "tsdown"
+    "build": "tsdown",
+    "format": "prettier --check . --ignore-path ../../.gitignore",
+    "typecheck": "tsc --noEmit",
+    "clean": "git clean -xdf .cache .turbo node_modules"
   },
   "devDependencies": {
-    "tsdown": "catalog:"
+    "@ai-starter/prettier-config": "workspace:*",
+    "@ai-starter/tsconfig": "workspace:*",
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
   },
+  "prettier": "@ai-starter/prettier-config",
   "peerDependencies": {
     "typescript": "^5"
   },

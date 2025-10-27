@@ -6,6 +6,8 @@ node_modules
 # Build outputs
 dist
 build
+.next
+out
 *.tsbuildinfo
 
 # Environment variables
@@ -36,12 +38,18 @@ lerna-debug.log*
 # Turbo
 .turbo
 
+# Vercel
+.vercel
+
 # Better-T-Stack
 .alchemy
 
 # Testing
 coverage
 .nyc_output
+
+# Prisma
+**/prisma/migrations/
 
 # Misc
 *.tgz

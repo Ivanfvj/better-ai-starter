@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+.pnpm-debug.log*
+
+# Generated Content (Fumadocs)
+.source
+.contentlayer
+.content-collections
+
+# Build artifacts
+.next/
+out/
+build/
+dist/
+*.tsbuildinfo
+next-env.d.ts
+
+# Environment and config
+.env*.local
+.vercel
+
+# Logs
+npm-debug.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+*.pem
+
+# Testing
+coverage/
+
+# Cache
+.cache/
+.turbo/
