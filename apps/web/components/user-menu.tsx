@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Button } from "@/components/ui/button";
+
+import { Button } from "@better-ai-starter/web/components/ui/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -8,9 +9,10 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Skeleton } from "@/components/ui/skeleton";
-import { authClient } from "@/lib/auth-client";
+} from "@better-ai-starter/web/components/ui/dropdown-menu";
+import { Skeleton } from "@better-ai-starter/web/components/ui/skeleton";
+import { authClient } from "@better-ai-starter/web/lib/auth-client";
+import { PATH_HOME, PATH_LOGIN } from "@better-ai-starter/web/lib/routes";
 
 export default function UserMenu() {
   const router = useRouter();
@@ -22,8 +24,8 @@ export default function UserMenu() {
 
   if (!session) {
     return (
-      <Button variant="outline" asChild>
-        <Link href="/login">Sign In</Link>
+      <Button asChild variant="outline">
+        <Link href={PATH_LOGIN}>Sign In</Link>
       </Button>
     );
   }
@@ -39,17 +41,17 @@ export default function UserMenu() {
         <DropdownMenuItem>{session.user.email}</DropdownMenuItem>
         <DropdownMenuItem asChild>
           <Button
-            variant="destructive"
             className="w-full"
             onClick={() => {
               void authClient.signOut({
                 fetchOptions: {
                   onSuccess: () => {
-                    router.push("/");
+                    router.push(PATH_HOME);
                   },
                 },
               });
             }}
+            variant="destructive"
           >
             Sign Out
           </Button>

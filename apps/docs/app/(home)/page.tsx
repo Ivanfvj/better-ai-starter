@@ -7,8 +7,8 @@ export default function HomePage() {
       <p className="text-fd-muted-foreground">
         Welcome to the documentation site. You can open{" "}
         <Link
-          href="/docs"
           className="text-fd-foreground font-semibold underline"
+          href="/docs"
         >
           /docs
         </Link>{" "}

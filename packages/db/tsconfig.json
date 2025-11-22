@@ -8,7 +8,7 @@
     "composite": true,
     "baseUrl": ".",
     "paths": {
-      "@ai-starter/db/*": ["./*"]
+      "@better-ai-starter/db/*": ["./*"]
     }
   },
   "exclude": ["node_modules", "dist", "eslint.config.mjs", "generated/**/*"]

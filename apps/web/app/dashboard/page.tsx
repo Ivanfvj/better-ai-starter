@@ -1,8 +1,9 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
-import Dashboard from "@/app/dashboard/dashboard";
 
-import { auth } from "@ai-starter/auth";
+import Dashboard from "@better-ai-starter/web/app/dashboard/dashboard";
+import { auth } from "@better-ai-starter/web/lib/auth";
+import { PATH_LOGIN } from "@better-ai-starter/web/lib/routes";
 
 export default async function DashboardPage() {
   const session = await auth.api.getSession({
@@ -10,7 +11,7 @@ export default async function DashboardPage() {
   });
 
   if (!session?.user) {
-    redirect("/login");
+    redirect(PATH_LOGIN);
   }
 
   return (

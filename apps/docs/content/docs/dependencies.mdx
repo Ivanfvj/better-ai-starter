@@ -1,0 +1,146 @@
+---
+title: Preferred Dependencies
+description: A curated list of preferred libraries and tools used in this monorepo
+---
+
+This document lists the preferred dependencies and libraries used throughout the monorepo. These represent our opinionated choices for various development needs.
+
+## UI Components & Icons
+
+| Package                                       | Description                         | Use Case                   |
+| --------------------------------------------- | ----------------------------------- | -------------------------- |
+| [`@radix-ui/*`](https://www.radix-ui.com/)    | Unstyled, accessible UI primitives  | Building custom components |
+| [`lucide-react`](https://lucide.dev/)         | Beautiful & consistent icon library | Icons throughout the app   |
+| [`fumadocs-ui`](https://fumadocs.vercel.app/) | Documentation UI components         | Documentation site         |
+
+## Styling & Theming
+
+| Package                                                          | Description                              | Use Case                           |
+| ---------------------------------------------------------------- | ---------------------------------------- | ---------------------------------- |
+| [`tailwindcss`](https://tailwindcss.com/)                        | Utility-first CSS framework              | All styling                        |
+| [`tailwind-merge`](https://github.com/dcastil/tailwind-merge)    | Merge Tailwind classes without conflicts | Combining className props          |
+| [`clsx`](https://github.com/lukeed/clsx)                         | Conditional class name utility           | Dynamic classes                    |
+| [`class-variance-authority`](https://cva.style/docs)             | CSS variant management                   | Component variants (buttons, etc.) |
+| [`next-themes`](https://github.com/pacocoursey/next-themes)      | Theme management for Next.js             | Dark/light mode                    |
+| [`tw-animate-css`](https://github.com/tw-animate-css/tw-animate) | Animation utilities for Tailwind         | Smooth animations                  |
+
+## State Management & API
+
+| Package                                                      | Description                     | Use Case                         |
+| ------------------------------------------------------------ | ------------------------------- | -------------------------------- |
+| [`@tanstack/react-query`](https://tanstack.com/query/latest) | Powerful async state management | Server state, caching, mutations |
+| [`@trpc/server`](https://trpc.io/)                           | End-to-end typesafe APIs        | Backend API layer                |
+| [`@trpc/client`](https://trpc.io/)                           | tRPC client library             | Frontend API calls               |
+| [`@trpc/tanstack-react-query`](https://trpc.io/)             | tRPC + React Query integration  | Typesafe data fetching in React  |
+
+## Forms & Validation
+
+| Package                                                               | Description                                  | Use Case                   |
+| --------------------------------------------------------------------- | -------------------------------------------- | -------------------------- |
+| [`react-hook-form`](https://react-hook-form.com/)                     | Performant form library with easy validation | Form state management      |
+| [`@hookform/resolvers`](https://github.com/react-hook-form/resolvers) | Validation resolvers for react-hook-form     | Zod integration with forms |
+| [`zod`](https://zod.dev/)                                             | TypeScript-first schema validation           | Runtime type validation    |
+
+## Database & ORM
+
+| Package                                                                              | Description                    | Use Case                    |
+| ------------------------------------------------------------------------------------ | ------------------------------ | --------------------------- |
+| [`prisma`](https://www.prisma.io/)                                                   | Next-generation ORM            | Database modeling & queries |
+| [`@prisma/client`](https://www.prisma.io/docs/concepts/components/prisma-client)     | Auto-generated database client | Type-safe database access   |
+| [`@prisma/adapter-pg`](https://www.prisma.io/docs/orm/overview/databases/postgresql) | PostgreSQL adapter             | PostgreSQL connection       |
+| [`pg`](https://node-postgres.com/)                                                   | PostgreSQL client for Node.js  | Direct PostgreSQL queries   |
+
+## Authentication
+
+| Package                                                     | Description                   | Use Case                           |
+| ----------------------------------------------------------- | ----------------------------- | ---------------------------------- |
+| [`better-auth`](https://www.better-auth.com/)               | Modern authentication library | User authentication & sessions     |
+| [`@daveyplate/better-auth-ui`](https://better-auth-ui.com/) | Pre-built auth UI components  | Production-ready authentication UI |
+
+## AI & Machine Learning
+
+| Package                                                                                   | Description              | Use Case                    |
+| ----------------------------------------------------------------------------------------- | ------------------------ | --------------------------- |
+| [`ai`](https://sdk.vercel.ai/docs)                                                        | Vercel AI SDK            | AI integration & streaming  |
+| [`@ai-sdk/react`](https://sdk.vercel.ai/docs)                                             | AI SDK React integration | React hooks for AI features |
+| [`@ai-sdk/google`](https://sdk.vercel.ai/providers/ai-sdk-providers/google-generative-ai) | Google AI provider       | Google AI models            |
+
+## Documentation & MDX
+
+| Package                                                                       | Description                      | Use Case                     |
+| ----------------------------------------------------------------------------- | -------------------------------- | ---------------------------- |
+| [`fumadocs-core`](https://fumadocs.vercel.app/)                               | Documentation framework core     | Documentation infrastructure |
+| [`fumadocs-mdx`](https://fumadocs.vercel.app/)                                | MDX processing for Fumadocs      | Processing MDX content       |
+| [`remark-gfm`](https://github.com/remarkjs/remark-gfm)                        | GitHub Flavored Markdown support | Enhanced markdown features   |
+| [`@theguild/remark-mermaid`](https://github.com/the-guild-org/remark-mermaid) | Mermaid diagram support          | Diagrams in documentation    |
+| [`mermaid`](https://mermaid.js.org/)                                          | Diagram and flowchart library    | Visual diagrams              |
+
+## Code Highlighting
+
+| Package                                                  | Description                  | Use Case                   |
+| -------------------------------------------------------- | ---------------------------- | -------------------------- |
+| [`shiki`](https://shiki.style/)                          | Beautiful syntax highlighter | Code blocks in docs        |
+| [`@shikijs/rehype`](https://shiki.style/packages/rehype) | Rehype plugin for Shiki      | Markdown code highlighting |
+
+## UI Notifications
+
+| Package                                   | Description                     | Use Case               |
+| ----------------------------------------- | ------------------------------- | ---------------------- |
+| [`sonner`](https://sonner.emilkowal.ski/) | Opinionated toast notifications | User feedback & alerts |
+
+## Email
+
+| Package                                                                 | Description                        | Use Case                     |
+| ----------------------------------------------------------------------- | ---------------------------------- | ---------------------------- |
+| [`react-email`](https://react.email/)                                   | Build emails with React components | Email template development   |
+| [`@react-email/components`](https://react.email/docs/introduction)      | Pre-built email components         | Building email templates     |
+| [`@react-email/tailwind`](https://react.email/docs/components/tailwind) | Tailwind CSS support for emails    | Styling emails with Tailwind |
+| [`resend`](https://resend.com/)                                         | Modern email API                   | Sending transactional emails |
+
+## Development Tools
+
+| Package                                                         | Description                            | Use Case                   |
+| --------------------------------------------------------------- | -------------------------------------- | -------------------------- |
+| [`typescript`](https://www.typescriptlang.org/)                 | TypeScript language                    | Type safety                |
+| [`turbo`](https://turbo.build/)                                 | High-performance monorepo build system | Monorepo orchestration     |
+| [`tsx`](https://tsx.is/)                                        | TypeScript execution engine            | Running TS files directly  |
+| [`vitest`](https://vitest.dev/)                                 | Blazing fast unit test framework       | Unit & integration testing |
+| [`@vitest/coverage-v8`](https://vitest.dev/guide/coverage.html) | Code coverage provider for Vitest      | Test coverage reports      |
+| [`tsdown`](https://github.com/sxzz/tsdown)                      | TypeScript bundler                     | Package building           |
+
+## Linting & Formatting
+
+| Package                                                                                      | Description                      | Use Case                  |
+| -------------------------------------------------------------------------------------------- | -------------------------------- | ------------------------- |
+| [`@biomejs/biome`](https://biomejs.dev/)                                                     | Fast formatter and linter        | Code formatting & linting |
+| [`eslint`](https://eslint.org/)                                                              | JavaScript/TypeScript linter     | Additional linting rules  |
+| [`prettier`](https://prettier.io/)                                                           | Opinionated code formatter       | Code formatting           |
+| [`prettier-plugin-tailwindcss`](https://github.com/tailwindlabs/prettier-plugin-tailwindcss) | Tailwind CSS class sorting       | Class name organization   |
+| [`knip`](https://knip.dev/)                                                                  | Find unused files & dependencies | Codebase cleanup          |
+
+## Environment Management
+
+| Package                                        | Description                          | Use Case                        |
+| ---------------------------------------------- | ------------------------------------ | ------------------------------- |
+| [`@t3-oss/env-nextjs`](https://env.t3.gg/)     | Type-safe environment variables      | Environment variable validation |
+| [`dotenv`](https://github.com/motdotla/dotenv) | Load environment variables from .env | Environment configuration       |
+
+## Utility Libraries
+
+| Utility     | Description                        | Use Case                     |
+| ----------- | ---------------------------------- | ---------------------------- |
+| `cn` helper | Combines `clsx` + `tailwind-merge` | Conditional Tailwind classes |
+
+## Package Manager
+
+| Tool                       | Description                                | Use Case             |
+| -------------------------- | ------------------------------------------ | -------------------- |
+| [`pnpm`](https://pnpm.io/) | Fast, disk space efficient package manager | Workspace management |
+
+## Potential Additions
+
+These libraries are not currently in the monorepo but may be considered for future use:
+
+| Package                                                    | Description                       | Use Case                  |
+| ---------------------------------------------------------- | --------------------------------- | ------------------------- |
+| [`@hello-pangea/dnd`](https://github.com/hello-pangea/dnd) | Beautiful drag and drop for React | Drag-n-drop functionality |

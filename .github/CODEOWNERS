@@ -1,0 +1,22 @@
+# These owners will be the default owners for everything in the repo.
+# Unless a later match takes precedence, they will be requested for
+# review when someone opens a pull request.
+* @ivanfvj
+
+# Documentation
+*.md @ivanfvj
+/docs/ @ivanfvj
+
+# Configuration files
+*.json @ivanfvj
+*.yml @ivanfvj
+*.yaml @ivanfvj
+
+# CI/CD
+/.github/ @ivanfvj
+
+# Database
+/packages/db/ @ivanfvj
+
+# API
+/packages/api/ @ivanfvj

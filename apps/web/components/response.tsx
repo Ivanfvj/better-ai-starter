@@ -2,8 +2,9 @@
 
 import type { ComponentProps } from "react";
 import { memo } from "react";
-import { cn } from "@/lib/utils";
 import { Streamdown } from "streamdown";
+
+import { cn } from "@better-ai-starter/web/lib/utils";
 
 type ResponseProps = ComponentProps<typeof Streamdown>;
 

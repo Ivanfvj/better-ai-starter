@@ -1,14 +1,35 @@
 /// <reference types="./types.d.ts" />
 
 import * as path from "node:path";
-import { includeIgnoreFile } from "@eslint/compat";
+import { fixupPluginRules, includeIgnoreFile } from "@eslint/compat";
 import eslint from "@eslint/js";
 import importPlugin from "eslint-plugin-import";
 import turboPlugin from "eslint-plugin-turbo";
 import tseslint from "typescript-eslint";
 
+const noRelativeImportsConfig = {
+  patterns: [
+    {
+      group: ["../*", "./*"],
+      message:
+        "Use absolute imports with @better-ai-starter/* or @template/* package aliases instead of relative imports",
+    },
+  ],
+};
+
+const noProcessEnvImportConfig = {
+  paths: [
+    {
+      name: "process",
+      importNames: ["env"],
+      message:
+        "Use `import { env } from '~/env'` instead to ensure validated types.",
+    },
+  ],
+};
+
 /**
- * All packages that leverage t3-env should use this rule
+ * All packages that leverage t3-env should use this rule.
  */
 export const restrictEnvAccess = tseslint.config(
   { ignores: ["**/env.ts"] },
@@ -27,19 +48,8 @@ export const restrictEnvAccess = tseslint.config(
       "no-restricted-imports": [
         "error",
         {
-          name: "process",
-          importNames: ["env"],
-          message:
-            "Use `import { env } from '~/env'` instead to ensure validated types.",
-        },
-        {
-          patterns: [
-            {
-              group: ["../*", "./*"],
-              message:
-                "Use absolute imports with @ai-starter/* package aliases instead of relative imports",
-            },
-          ],
+          ...noRelativeImportsConfig,
+          ...noProcessEnvImportConfig,
         },
       ],
     },
@@ -47,14 +57,13 @@ export const restrictEnvAccess = tseslint.config(
 );
 
 export default tseslint.config(
-  // Ignore files not tracked by VCS and any config files
   includeIgnoreFile(path.join(import.meta.dirname, "../../.gitignore")),
   { ignores: ["**/*.config.*"] },
   {
     files: ["**/*.js", "**/*.ts", "**/*.tsx"],
     plugins: {
       import: importPlugin,
-      turbo: turboPlugin,
+      turbo: fixupPluginRules(turboPlugin),
     },
     extends: [
       eslint.configs.recommended,
@@ -102,18 +111,7 @@ export default tseslint.config(
           devDependencies: true,
         },
       ],
-      "no-restricted-imports": [
-        "error",
-        {
-          patterns: [
-            {
-              group: ["../*", "./*"],
-              message:
-                "Use absolute imports with @ai-starter/* package aliases instead of relative imports",
-            },
-          ],
-        },
-      ],
+      "no-restricted-imports": ["error", noRelativeImportsConfig],
       "import/order": "off",
     },
   },

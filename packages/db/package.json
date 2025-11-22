@@ -1,5 +1,5 @@
 {
-  "name": "@ai-starter/db",
+  "name": "@better-ai-starter/db",
   "type": "module",
   "exports": {
     ".": {
@@ -20,27 +20,31 @@
     "format": "prettier --check . --ignore-path ../../.gitignore",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
     "clean": "git clean -xdf .cache .turbo node_modules"
   },
   "devDependencies": {
-    "@ai-starter/eslint-config": "workspace:*",
-    "@ai-starter/prettier-config": "workspace:*",
-    "@ai-starter/tsconfig": "workspace:*",
-    "@types/pg": "^8.11.10",
+    "@template/eslint-config": "workspace:*",
+    "@template/prettier-config": "workspace:*",
+    "@template/tsconfig": "workspace:*",
+    "@types/pg": "catalog:",
     "eslint": "catalog:",
-    "prisma": "^6.18.0",
+    "prisma": "^7.0.0",
     "tsdown": "catalog:",
-    "typescript": "catalog:"
+    "typescript": "catalog:",
+    "vitest": "catalog:"
   },
-  "prettier": "@ai-starter/prettier-config",
+  "prettier": "@template/prettier-config",
   "peerDependencies": {
     "typescript": "^5"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "^6.18.0",
+    "@prisma/adapter-pg": "^7.0.0",
     "@prisma/client": "catalog:",
+    "@prisma/client-runtime-utils": "^7.0.0",
     "dotenv": "catalog:",
-    "pg": "^8.13.1",
+    "pg": "catalog:",
     "zod": "catalog:"
   }
 }

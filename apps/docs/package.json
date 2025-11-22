@@ -1,5 +1,5 @@
 {
-  "name": "@ai-starter/docs",
+  "name": "@better-ai-starter/docs",
   "version": "1.0.0",
   "private": true,
   "type": "module",
@@ -17,6 +17,7 @@
     "@shikijs/rehype": "^3.14.0",
     "@shikijs/transformers": "^3.14.0",
     "@theguild/remark-mermaid": "^0.3.0",
+    "clsx": "^2.1.1",
     "fumadocs-core": "^16.0.4",
     "fumadocs-mdx": "^13.0.2",
     "fumadocs-ui": "^16.0.4",
@@ -29,21 +30,23 @@
     "remark": "^15.0.1",
     "remark-gfm": "^4.0.1",
     "remark-mdx": "^3.1.1",
-    "shiki": "^3.14.0"
+    "shiki": "^3.14.0",
+    "tailwind-merge": "^3.3.1"
   },
   "devDependencies": {
-    "@ai-starter/eslint-config": "workspace:*",
-    "@ai-starter/prettier-config": "workspace:*",
-    "@ai-starter/tsconfig": "workspace:*",
+    "@template/eslint-config": "workspace:*",
+    "@template/prettier-config": "workspace:*",
+    "@template/tsconfig": "workspace:*",
     "@tailwindcss/postcss": "^4.1.14",
     "@types/mdx": "^2.0.13",
     "@types/node": "catalog:",
     "@types/react": "catalog:",
     "@types/react-dom": "catalog:",
     "eslint": "catalog:",
+    "eslint-config-next": "16.0.3",
     "postcss": "^8.4.49",
     "tailwindcss": "^4.1.14",
     "typescript": "catalog:"
   },
-  "prettier": "@ai-starter/prettier-config"
+  "prettier": "@template/prettier-config"
 }

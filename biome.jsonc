@@ -1,0 +1,15 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.3.7/schema.json",
+  "extends": ["ultracite/core", "ultracite/react", "ultracite/next"],
+  "overrides": [
+    {
+      "includes": ["tooling/typescript/**/*.json"],
+      "linter": {
+        "enabled": false,
+      },
+      "formatter": {
+        "enabled": false,
+      },
+    },
+  ],
+}

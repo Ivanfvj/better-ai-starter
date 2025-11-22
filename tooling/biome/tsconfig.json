@@ -1,0 +1,6 @@
+{
+  "extends": "@template/tsconfig/base.json",
+  "compilerOptions": {
+    "noEmit": true
+  }
+}

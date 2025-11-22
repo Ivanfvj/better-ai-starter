@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Response } from "@/components/response";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { useChat } from "@ai-sdk/react";
 import { DefaultChatTransport } from "ai";
 import { Send } from "lucide-react";
+
+import { Response } from "@better-ai-starter/web/components/response";
+import { Button } from "@better-ai-starter/web/components/ui/button";
+import { Input } from "@better-ai-starter/web/components/ui/input";
+import { cn } from "@better-ai-starter/web/lib/utils";
 
 export default function AIPage() {
   const [input, setInput] = useState("");
@@ -40,12 +42,13 @@ export default function AIPage() {
         ) : (
           messages.map((message) => (
             <div
-              key={message.id}
-              className={`rounded-lg p-3 ${
+              className={cn(
+                "rounded-lg p-3",
                 message.role === "user"
                   ? "bg-primary/10 ml-8"
-                  : "bg-secondary/20 mr-8"
-              }`}
+                  : "bg-secondary/20 mr-8",
+              )}
+              key={message.id}
             >
               <p className="mb-1 text-sm font-semibold">
                 {message.role === "user" ? "You" : "AI Assistant"}
@@ -63,19 +66,19 @@ export default function AIPage() {
       </div>
 
       <form
-        onSubmit={handleSubmit}
         className="flex w-full items-center space-x-2 border-t pt-2"
+        onSubmit={handleSubmit}
       >
         <Input
-          name="prompt"
-          value={input}
-          onChange={(e) => setInput(e.target.value)}
-          placeholder="Type your message..."
-          className="flex-1"
           autoComplete="off"
           autoFocus
+          className="flex-1"
+          name="prompt"
+          onChange={(e) => setInput(e.target.value)}
+          placeholder="Type your message..."
+          value={input}
         />
-        <Button type="submit" size="icon">
+        <Button size="icon" type="submit">
           <Send size={18} />
         </Button>
       </form>

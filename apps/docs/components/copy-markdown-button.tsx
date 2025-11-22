@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { cn } from "@/lib/utils";
 import { Check, Copy } from "lucide-react";
 
 // Custom useCopyButton hook based on official Fumadocs implementation
@@ -25,13 +26,14 @@ function useCopyButton(onCopy: () => void | Promise<void>) {
     }
   }, [onCopy]);
 
-  useEffect(() => {
-    return () => {
+  useEffect(
+    () => () => {
       if (timeoutRef.current) {
         clearTimeout(timeoutRef.current);
       }
-    };
-  }, []);
+    },
+    [],
+  );
 
   return [checked, onClick] as const;
 }
@@ -46,7 +48,7 @@ export function CopyMarkdownButton({
   className,
 }: CopyMarkdownButtonProps) {
   const [checked, onClick] = useCopyButton(async () => {
-    const path = slug?.join("/") || "index";
+    const path = slug?.join("/") ?? "index";
     const response = await fetch(`/docs/${path}.mdx`);
 
     if (!response.ok) {
@@ -59,10 +61,13 @@ export function CopyMarkdownButton({
 
   return (
     <button
-      type="button"
-      className={`inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none ${className || ""}`}
       aria-label={checked ? "Copied Markdown" : "Copy Markdown"}
+      className={cn(
+        "inline-flex items-center gap-2 rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 hover:text-gray-900 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 focus:outline-none",
+        className,
+      )}
       onClick={onClick}
+      type="button"
     >
       {checked ? (
         <>

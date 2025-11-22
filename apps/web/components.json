@@ -5,17 +5,17 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "src/index.css",
+    "css": "globals.css",
     "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""
   },
   "aliases": {
-    "components": "@/components",
-    "utils": "@/lib/utils",
-    "ui": "@/components/ui",
-    "lib": "@/lib",
-    "hooks": "@/hooks"
+    "components": "@better-ai-starter/web/components",
+    "utils": "@better-ai-starter/web/lib/utils",
+    "ui": "@better-ai-starter/web/components/ui",
+    "lib": "@better-ai-starter/web/lib",
+    "hooks": "@better-ai-starter/web/hooks"
   },
   "iconLibrary": "lucide"
 }

@@ -1,5 +1,5 @@
 {
-  "name": "ai-starter",
+  "name": "better-ai-starter",
   "private": true,
   "type": "module",
   "workspaces": [
@@ -15,13 +15,20 @@
     "dev": "dotenv -e .env.local -- turbo dev",
     "dev:web": "turbo -F web dev",
     "lint": "turbo lint",
+    "lint:biome": "biome check .",
     "format": "turbo run format --continue -- --cache --cache-location .cache/.prettiercache",
     "format:fix": "turbo run format --continue -- --write --cache --cache-location .cache/.prettiercache",
+    "format:biome": "biome format .",
+    "fix:biome": "biome check --write .",
     "typecheck": "dotenv -- turbo typecheck",
-    "db:push": "turbo -F @ai-starter/db db:push",
-    "db:studio": "turbo -F @ai-starter/db db:studio",
-    "db:generate": "turbo -F @ai-starter/db db:generate",
-    "db:migrate": "turbo -F @ai-starter/db db:migrate",
+    "db:push": "turbo -F @better-ai-starter/db db:push",
+    "db:studio": "turbo -F @better-ai-starter/db db:studio",
+    "db:generate": "turbo -F @better-ai-starter/db db:generate",
+    "db:migrate": "turbo -F @better-ai-starter/db db:migrate",
+    "knip": "dotenv -- knip",
+    "knip:fix": "dotenv -- knip --fix",
+    "knip:production": "dotenv -- knip --production",
+    "knip:workspace": "dotenv -- knip --workspace",
     "clean": "git clean -xdf node_modules",
     "clean:workspaces": "turbo run clean"
   },
@@ -30,13 +37,16 @@
     "zod": "^4.1.11"
   },
   "devDependencies": {
-    "@ai-starter/prettier-config": "workspace:*",
+    "@template/prettier-config": "workspace:*",
+    "@biomejs/biome": "^2.3.7",
     "dotenv-cli": "^7.4.4",
+    "knip": "^5.66.4",
     "prettier": "catalog:",
     "turbo": "catalog:",
     "tsdown": "catalog:",
-    "@types/node": "catalog:"
+    "@types/node": "catalog:",
+    "ultracite": "^6.3.5"
   },
-  "prettier": "@ai-starter/prettier-config",
+  "prettier": "@template/prettier-config",
   "packageManager": "pnpm@10.15.1"
 }

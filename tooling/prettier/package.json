@@ -1,5 +1,5 @@
 {
-  "name": "@ai-starter/prettier-config",
+  "name": "@template/prettier-config",
   "private": true,
   "version": "0.1.0",
   "type": "module",
@@ -18,9 +18,9 @@
     "prettier-plugin-tailwindcss": "^0.6.9"
   },
   "devDependencies": {
-    "@ai-starter/tsconfig": "workspace:*",
+    "@template/tsconfig": "workspace:*",
     "@types/node": "catalog:",
     "typescript": "catalog:"
   },
-  "prettier": "@ai-starter/prettier-config"
+  "prettier": "@template/prettier-config"
 }

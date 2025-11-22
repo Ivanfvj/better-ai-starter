@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 
-import "@/index.css";
+import "@better-ai-starter/web/globals.css";
 
-import Header from "@/components/header";
-import Providers from "@/components/providers";
+import Header from "@better-ai-starter/web/components/header";
+import Providers from "@better-ai-starter/web/components/providers";
+import { cn } from "@better-ai-starter/web/lib/utils";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -29,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={cn(geistSans.variable, geistMono.variable, "antialiased")}
       >
         <Providers>
           <div className="grid h-svh grid-rows-[auto_1fr]">

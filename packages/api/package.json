@@ -1,29 +1,36 @@
 {
-  "name": "@ai-starter/api",
+  "name": "@better-ai-starter/api",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./src/index.ts"
     },
-    "./*": {
-      "types": "./dist/*.d.ts",
-      "default": "./src/*.ts"
+    "./context": {
+      "types": "./dist/context.d.ts",
+      "default": "./src/context.ts"
+    },
+    "./routers": {
+      "types": "./dist/routers/index.d.ts",
+      "default": "./src/routers/index.ts"
     }
   },
   "type": "module",
   "scripts": {
     "build": "tsdown",
     "format": "prettier --check . --ignore-path ../../.gitignore",
+    "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "clean": "git clean -xdf .cache .turbo node_modules"
   },
   "devDependencies": {
-    "@ai-starter/prettier-config": "workspace:*",
-    "@ai-starter/tsconfig": "workspace:*",
+    "@template/eslint-config": "workspace:*",
+    "@template/prettier-config": "workspace:*",
+    "@template/tsconfig": "workspace:*",
+    "eslint": "catalog:",
     "tsdown": "catalog:",
     "typescript": "catalog:"
   },
-  "prettier": "@ai-starter/prettier-config",
+  "prettier": "@template/prettier-config",
   "peerDependencies": {
     "typescript": "^5"
   },
@@ -36,7 +43,7 @@
     "@ai-sdk/google": "catalog:",
     "dotenv": "catalog:",
     "zod": "catalog:",
-    "@ai-starter/auth": "workspace:*",
-    "@ai-starter/db": "workspace:*"
+    "better-auth": "catalog:",
+    "@better-ai-starter/db": "workspace:*"
   }
 }

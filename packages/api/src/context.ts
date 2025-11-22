@@ -1,8 +1,10 @@
+import type { Auth, BetterAuthOptions } from "better-auth";
 import type { NextRequest } from "next/server";
 
-import { auth } from "@ai-starter/auth";
-
-export async function createContext(req: NextRequest) {
+export async function createContext(
+  req: NextRequest,
+  auth: Auth<BetterAuthOptions>,
+) {
   const session = await auth.api.getSession({
     headers: req.headers,
   });
