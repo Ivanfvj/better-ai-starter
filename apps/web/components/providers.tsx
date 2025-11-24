@@ -42,6 +42,8 @@ export default function Providers({ children }: { children: React.ReactNode }) {
       <AuthUIProvider
         authClient={authClient}
         navigate={(path) => router.push(path as Route)}
+        replace={(path) => router.replace(path as Route)}
+        onSessionChange={() => router.refresh()}
         Link={LinkWrapper}
       >
         <QueryClientProvider client={queryClient}>

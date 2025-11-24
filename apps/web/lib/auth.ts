@@ -1,16 +1,12 @@
 import type { BetterAuthOptions } from "better-auth";
+import prisma from "@better-ai-starter/db";
+import { PasswordResetEmail } from "@better-ai-starter/web/emails/password-reset";
+import { env } from "@better-ai-starter/web/env";
+import resend from "@better-ai-starter/web/lib/email/resend";
 import { render } from "@react-email/render";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
-import { Resend } from "resend";
-
-import prisma from "@better-ai-starter/db";
-import { PasswordResetEmail } from "@better-ai-starter/web/emails/password-reset";
-import { env } from "@better-ai-starter/web/env";
-
-// Initialize Resend only if API key is provided
-const resend = env.RESEND_API_KEY ? new Resend(env.RESEND_API_KEY) : null;
 
 export const auth = betterAuth<BetterAuthOptions>({
   database: prismaAdapter(prisma, {
@@ -29,9 +25,8 @@ export const auth = betterAuth<BetterAuthOptions>({
   },
   emailAndPassword: {
     enabled: true,
-    requireEmailVerification: false, // Set to true when email sending is configured
+    requireEmailVerification: false,
     sendResetPassword: async ({ user, url }) => {
-      // If Resend is configured, send actual email
       if (resend && env.RESEND_FROM_EMAIL) {
         try {
           const emailHtml = await render(
@@ -63,14 +58,22 @@ export const auth = betterAuth<BetterAuthOptions>({
     },
   },
   socialProviders: {
-    google: {
-      clientId: env.GOOGLE_CLIENT_ID ?? "",
-      clientSecret: env.GOOGLE_CLIENT_SECRET ?? "",
-    },
-    github: {
-      clientId: env.GITHUB_CLIENT_ID ?? "",
-      clientSecret: env.GITHUB_CLIENT_SECRET ?? "",
-    },
+    ...(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET
+      ? {
+          google: {
+            clientId: env.GOOGLE_CLIENT_ID,
+            clientSecret: env.GOOGLE_CLIENT_SECRET,
+          },
+        }
+      : {}),
+    ...(env.GITHUB_CLIENT_ID && env.GITHUB_CLIENT_SECRET
+      ? {
+          github: {
+            clientId: env.GITHUB_CLIENT_ID,
+            clientSecret: env.GITHUB_CLIENT_SECRET,
+          },
+        }
+      : {}),
   },
   rateLimit: {
     enabled: true,
