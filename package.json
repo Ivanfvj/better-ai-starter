@@ -1,7 +1,19 @@
 {
   "name": "better-ai-starter",
+  "version": "1.0.0",
+  "description": "A production-ready AI starter template with modern best practices",
   "private": true,
   "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ivanfvj/better-ai-starter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ivanfvj/better-ai-starter/issues"
+  },
+  "homepage": "https://github.com/ivanfvj/better-ai-starter#readme",
+  "author": "Ivan Velastegui <https://github.com/ivanfvj>",
+  "license": "MIT",
   "workspaces": [
     "apps/*",
     "packages/*",
