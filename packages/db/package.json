@@ -17,6 +17,7 @@
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
+    "db:seed": "prisma db seed",
     "format": "prettier --check . --ignore-path ../../.gitignore",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
@@ -30,8 +31,9 @@
     "@template/tsconfig": "workspace:*",
     "@types/pg": "catalog:",
     "eslint": "catalog:",
-    "prisma": "^7.0.0",
+    "prisma": "catalog:",
     "tsdown": "catalog:",
+    "tsx": "^4.19.2",
     "typescript": "catalog:",
     "vitest": "catalog:"
   },
@@ -40,9 +42,9 @@
     "typescript": "^5"
   },
   "dependencies": {
-    "@prisma/adapter-pg": "^7.0.0",
+    "@prisma/adapter-pg": "catalog:",
     "@prisma/client": "catalog:",
-    "@prisma/client-runtime-utils": "^7.0.0",
+    "@prisma/client-runtime-utils": "catalog:",
     "dotenv": "catalog:",
     "pg": "catalog:",
     "zod": "catalog:"
