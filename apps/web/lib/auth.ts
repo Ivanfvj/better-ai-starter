@@ -1,12 +1,13 @@
 import type { BetterAuthOptions } from "better-auth";
-import prisma from "@better-ai-starter/db";
-import { PasswordResetEmail } from "@better-ai-starter/web/emails/password-reset";
-import { env } from "@better-ai-starter/web/env";
-import resend from "@better-ai-starter/web/lib/email/resend";
 import { render } from "@react-email/render";
 import { betterAuth } from "better-auth";
 import { prismaAdapter } from "better-auth/adapters/prisma";
 import { nextCookies } from "better-auth/next-js";
+
+import prisma from "@better-ai-starter/db";
+import { PasswordResetEmail } from "@better-ai-starter/web/emails/password-reset";
+import { env } from "@better-ai-starter/web/env";
+import resend from "@better-ai-starter/web/lib/email/resend";
 
 export const auth = betterAuth<BetterAuthOptions>({
   database: prismaAdapter(prisma, {

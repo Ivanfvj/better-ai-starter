@@ -1,6 +1,7 @@
-import prisma from "@better-ai-starter/db";
-import { scrypt, randomBytes, randomUUID } from "node:crypto";
+import { randomBytes, randomUUID, scrypt } from "node:crypto";
 import { promisify } from "node:util";
+
+import prisma from "@better-ai-starter/db";
 
 const scryptAsync = promisify(scrypt);
 
