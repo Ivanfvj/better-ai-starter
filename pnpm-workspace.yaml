@@ -27,7 +27,7 @@ catalog:
   react-dom: ^19.1.0
   tsdown: ^0.15.5
   tsx: ^4.20.5
-  turbo: ^2.5.8
+  turbo: ^2.7.4
   typescript: ^5.9.2
   vitest: ^3.2.4
   zod: ^4.1.12
