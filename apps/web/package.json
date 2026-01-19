@@ -55,7 +55,7 @@
   "devDependencies": {
     "@react-email/tailwind": "^2.0.1",
     "@tailwindcss/postcss": "^4.1.10",
-    "@tanstack/react-query-devtools": "^5.85.5",
+    "@tanstack/react-query-devtools": "^5.91.2",
     "@template/eslint-config": "workspace:*",
     "@template/prettier-config": "workspace:*",
     "@types/node": "catalog:",
